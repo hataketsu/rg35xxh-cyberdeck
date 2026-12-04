@@ -20,7 +20,7 @@ run_chroot "
     e2fsprogs dosfstools parted gdisk cloud-guest-utils \
     openssh-server cron rsync wget \
     pulseaudio pulseaudio-utils alsa-utils \
-    network-manager network-manager-gnome dnsmasq-base \
+    network-manager network-manager-gnome wpasupplicant dnsmasq-base \
     bluez bluez-tools blueman rfkill \
     python3 python3-evdev \
     upower brightnessctl \
