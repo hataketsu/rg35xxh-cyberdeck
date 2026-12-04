@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/wifi-watchdog
+ExecStart=/usr/local/sbin/wifi-watchdog.sh
 Restart=always
 RestartSec=10
 

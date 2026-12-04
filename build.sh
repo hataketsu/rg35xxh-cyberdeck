@@ -61,6 +61,7 @@ stage_kernel() {
     -e CONCURRENCY_MAKE_LEVEL=$(nproc) -e MAKEFLAGS="-j$(nproc)" \
     --user root -w /work rocknix-builder bash -c "
       chown -R docker:docker /work && su docker -c '
+        set -e
         export PROJECT=ROCKNIX DEVICE=$DEVICE ARCH=$ARCH
         export CONCURRENCY_MAKE_LEVEL=$(nproc) MAKEFLAGS=-j$(nproc)
         ./scripts/build linux 2>&1
