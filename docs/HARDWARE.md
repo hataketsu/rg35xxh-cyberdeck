@@ -5,7 +5,7 @@
 - 4× Cortex-A53 @ 1.5 GHz
 - Mali-G31 (Bifrost) — renders only, no video decode
 - AXP717 PMIC (USB-PD capable)
-- 1 GB DDR4
+- 1 GB DDR4 (note: some retail RG35XXH units ship with **DDR3** RAM and require a DDR3 U-Boot SPL from ROCKNIX to power on)
 
 ## Storage
 

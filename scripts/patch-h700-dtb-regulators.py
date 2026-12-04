@@ -45,11 +45,11 @@ def main(dtb_path: str) -> int:
 
         src = open(dts_path).read()
 
-        # Match empty regulator nodes (aldo1..N, bldoN, cldoN, dcdcN) where
-        # body is JUST a phandle = <0x..> line. Insert regulator-always-on.
+        # Match empty regulator nodes (aldo1..N, bldoN, cldoN, dcdcN) with or
+        # without a phandle = <0x..> line. Insert regulator-always-on.
         pattern = re.compile(
             r'(\t{5}(?:aldo\d|bldo\d|cldo\d|dcdc\d) \{\n)'
-            r'\t{6}phandle = (<0x[0-9a-fA-F]+>);\n'
+            r'(?:\t{6}phandle = (<0x[0-9a-fA-F]+>);\n)?'
             r'\t{5}\}',
             re.MULTILINE,
         )
@@ -63,10 +63,11 @@ def main(dtb_path: str) -> int:
         print(f"[ok] patching {len(matches)} empty regulators: {', '.join(names)}")
 
         def repl(m):
+            phandle_line = f"\t\t\t\t\t\tphandle = {m.group(2)};\n" if m.group(2) else ""
             return (
                 f"{m.group(1)}"
                 f"\t\t\t\t\t\tregulator-always-on;\n"
-                f"\t\t\t\t\t\tphandle = {m.group(2)};\n"
+                f"{phandle_line}"
                 f"\t\t\t\t\t}}"
             )
 
@@ -76,7 +77,7 @@ def main(dtb_path: str) -> int:
 
         # Recompile
         r = subprocess.run(
-            ["dtc", "-I", "dts", "-O", "dtb", "-o", out_dtb, dts_path],
+            ["dtc", "-@", "-I", "dts", "-O", "dtb", "-o", out_dtb, dts_path],
             capture_output=True, text=True,
         )
         if r.returncode != 0:
